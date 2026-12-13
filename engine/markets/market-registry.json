@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0.0",
+  "sport": "football",
+  "principle": "All markets are in scope; availability is conditional on market-specific data coverage and validation.",
+  "markets": [
+    {
+      "id": "match_result",
+      "label": "1X2 match result",
+      "outcomes": [
+        "home_win",
+        "draw",
+        "away_win"
+      ],
+      "required_labels": [
+        "home_goals",
+        "away_goals"
+      ],
+      "features": [
+        "team_strength",
+        "home_advantage",
+        "form",
+        "rest_days",
+        "lineups_if_available"
+      ],
+      "validation": "multiclass_log_loss_brier_calibration"
+    },
+    {
+      "id": "double_chance",
+      "label": "Double chance",
+      "outcomes": [
+        "1X",
+        "X2",
+        "12"
+      ],
+      "derived_from": "match_result",
+      "validation": "binary_log_loss_brier_calibration"
+    },
+    {
+      "id": "total_goals",
+      "label": "Total goals",
+      "lines": [
+        0.5,
+        1.5,
+        2.5,
+        3.5,
+        4.5
+      ],
+      "outcomes": [
+        "over",
+        "under"
+      ],
+      "required_labels": [
+        "home_goals",
+        "away_goals"
+      ],
+      "features": [
+        "team_attack_defence",
+        "xg_if_licensed",
+        "team_strength"
+      ],
+      "validation": "line_specific_log_loss_brier_calibration"
+    },
+    {
+      "id": "btts",
+      "label": "Both teams to score",
+      "outcomes": [
+        "yes",
+        "no"
+      ],
+      "derived_from": "joint_home_away_goal_distribution",
+      "required_labels": [
+        "home_goals",
+        "away_goals"
+      ],
+      "validation": "binary_log_loss_brier_calibration"
+    },
+    {
+      "id": "correct_score",
+      "label": "Correct score",
+      "outcomes": [
+        "exact_score_grid"
+      ],
+      "derived_from": "joint_home_away_goal_distribution",
+      "required_labels": [
+        "home_goals",
+        "away_goals"
+      ],
+      "validation": "multiclass_log_loss_top_score_hit_rate"
+    },
+    {
+      "id": "half_time",
+      "label": "Half-time result and goals",
+      "outcomes": [
+        "ht_1x2",
+        "ht_total_goals"
+      ],
+      "required_labels": [
+        "ht_home_goals",
+        "ht_away_goals"
+      ],
+      "validation": "market_specific_log_loss_brier_calibration"
+    },
+    {
+      "id": "corners",
+      "label": "Match and team corners",
+      "outcomes": [
+        "total",
+        "home_team",
+        "away_team"
+      ],
+      "required_labels": [
+        "home_corners",
+        "away_corners"
+      ],
+      "features": [
+        "team_corner_for_against",
+        "possession_style_if_available"
+      ],
+      "validation": "count_deviance_line_specific_calibration"
+    },
+    {
+      "id": "shots",
+      "label": "Match and team shots",
+      "outcomes": [
+        "total",
+        "home_team",
+        "away_team"
+      ],
+      "required_labels": [
+        "home_shots",
+        "away_shots"
+      ],
+      "features": [
+        "team_shot_for_against",
+        "tempo_if_available"
+      ],
+      "validation": "count_deviance_line_specific_calibration"
+    },
+    {
+      "id": "shots_on_target",
+      "label": "Match and team shots on target",
+      "outcomes": [
+        "total",
+        "home_team",
+        "away_team"
+      ],
+      "required_labels": [
+        "home_shots_on_target",
+        "away_shots_on_target"
+      ],
+      "features": [
+        "team_sot_for_against"
+      ],
+      "validation": "count_deviance_line_specific_calibration"
+    },
+    {
+      "id": "cards",
+      "label": "Match and team cards",
+      "outcomes": [
+        "total",
+        "home_team",
+        "away_team"
+      ],
+      "required_labels": [
+        "home_cards",
+        "away_cards"
+      ],
+      "features": [
+        "team_card_for_against",
+        "referee_tendency_if_available"
+      ],
+      "validation": "count_deviance_line_specific_calibration"
+    },
+    {
+      "id": "asian_handicap",
+      "label": "Asian handicap",
+      "outcomes": [
+        "home",
+        "away",
+        "push_or_half_settlement"
+      ],
+      "derived_from": "goal_difference_distribution",
+      "required_labels": [
+        "home_goals",
+        "away_goals"
+      ],
+      "validation": "settlement_aware_log_loss_roi_secondary"
+    },
+    {
+      "id": "european_handicap",
+      "label": "European handicap",
+      "outcomes": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "derived_from": "goal_difference_distribution",
+      "required_labels": [
+        "home_goals",
+        "away_goals"
+      ],
+      "validation": "multiclass_log_loss_brier_calibration"
+    },
+    {
+      "id": "team_goals",
+      "label": "Home and away team goals",
+      "lines": [
+        0.5,
+        1.5,
+        2.5,
+        3.5
+      ],
+      "outcomes": [
+        "over",
+        "under"
+      ],
+      "required_labels": [
+        "home_goals",
+        "away_goals"
+      ],
+      "validation": "line_specific_log_loss_brier_calibration"
+    }
+  ],
+  "release_policy": {
+    "no_global_accuracy_claim": true,
+    "minimum_requirements": [
+      "verified labels",
+      "documented source licence",
+      "chronological out_of_sample_test",
+      "market_specific_calibration",
+      "baseline_comparison",
+      "coverage_report"
+    ],
+    "insufficient_data_behavior": "return_unavailable_with_reason"
+  }
+}
